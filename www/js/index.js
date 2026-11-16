@@ -39,11 +39,35 @@ const dialogoCategoria = document.querySelector('#dialog-category')
 const botonCancelarCategoria = document.querySelector('#btn-cancel-category')
 const formularioCategoria = document.querySelector('#form-category')
 
+// Que salte el pop up del modal
 botonAñadirCategoria.addEventListener('click', () => {
     dialogoCategoria.showModal()
 })
 
+// Que se cierre el pop up del modal cuando le das a cancelar
 botonCancelarCategoria.addEventListener('click', () => {
     formularioCategoria.reset()
     dialogoCategoria.close()
+})
+
+// Añadir la nueva categoria a la lista
+formularioCategoria.addEventListener('submit', async (e) => {
+    e.preventDefault()
+
+    const nuevaCategoria = document.querySelector('#category-name').value.trim()
+    if(nuevaCategoria === '') {
+        return null
+    }
+
+    await fetch('http://localhost:3000/categories', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }, 
+        body: JSON.stringify({name: nuevaCategoria})
+    })
+
+    formularioCategoria.reset()
+    dialogoCategoria.close()
+    await cargarCategorias()
 })

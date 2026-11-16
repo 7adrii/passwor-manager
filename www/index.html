@@ -1,29 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de contraseñas</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="js/index.js" defer></script>
 </head>
 <body>
-  <main>
-    <ul></ul>
-  </main>
-  <script>
-    let drawData = (data) => {
-      data.forEach(category => {
-        let parent = document.getElementsByTagName('ul')[0]
-        let child = document.createElement('li')
-        // child.innerText = JSON.stringify(category)
-        child.innerText = category.name
-        parent.appendChild(child)
-      })
-    }
 
-    fetch("http://localhost:3000/categories")
-      .then(res => res.json())
-      .then(data => drawData(data))
-  </script>
+    <header>
+        <h1>Password Manager</h1>
+    </header>
+
+    <!-- Botones -->
+    <div>
+        <button type="button" id="btn-add-category">Add Category</button>
+    </div>
+
+    <main>
+        <!-- Columna izq Lista de las categorias -->
+        <aside>
+            <h2>Categories</h2>
+            <ul id="categories-list"></ul>
+        </aside>
+
+        <!-- Columna drch Tabla de sitios -->
+        <section>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sitio</th>
+                        <th>User</th>
+                        <th>Created at</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="sites-tbody">
+                    <tr>
+                        <td colspan="4">Selecciona una categoria para ver los sitios.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Modal para añadir la categoria -->
+        <dialog id="dialog-category">
+            <form id="form-category">
+                <h3>Nueva categoria</h3>
+                <div>
+                    <label for="category-name">Nombre: </label>
+                    <input type="text" id="category-name" name="name" required>
+                </div>
+                <div>
+                    <button type="button" id="btn-cancel-category">Cancelar</button>
+                    <button type="submit">Ok</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+    
 </body>
 </html>

@@ -13,7 +13,7 @@ function pintarCategorias(categorias) {
         const botonBorrar = document.createElement('button')
         botonBorrar.type = "button"
         botonBorrar.className = "btn-delete-category"
-        botonBorrar.textContent = 'X'
+        botonBorrar.textContent = 'Eliminar'
 
         li.append(span, botonBorrar)
 
@@ -75,6 +75,12 @@ formularioCategoria.addEventListener('submit', async (e) => {
 // Hacer funcionar el boton de borrar.
 listaCategorias.addEventListener('click', async (e) => {
 
+    if(e.target.tagName === 'SPAN') {
+        categoriaSeleccionadaId = e.target.closest('li').dataset.id
+        await cargarPaginas(categoriaSeleccionadaId)
+        return
+    }
+
     if(!e.target.classList.contains('btn-delete-category')) {
         return
     }
@@ -87,3 +93,75 @@ listaCategorias.addEventListener('click', async (e) => {
 
     await cargarCategorias()
 })
+
+// Cargar y dar las paginas
+const tablaPaginas = document.querySelector('#sites-tbody')
+let categoriaSeleccionadaId
+
+// Dar las paginas
+function pintarSites(paginas) {
+    if(paginas.length === 0) {
+        const tr = document.createElement('tr')
+        const td = document.createElement('td')
+
+        td.colSpan = 4
+        td.textContent = 'No hay paginas en esta categoria'
+
+        tr.append(td)
+        
+        tablaPaginas.replaceChildren(tr)
+
+        return
+    }
+
+    // Crear la tabla de los datos de las paginas
+    const filas = paginas.map(pagina => {
+        const tr = document.createElement('tr')
+        tr.dataset.id = pagina.id
+        tr.dataset.password = pagina.password
+
+        // Columna del enlace a la pagina.
+        const td1 = document.createElement('td')
+        const a = document.createElement('a')
+
+        a.href = pagina.url
+        a.target = '_blank'
+        a.textContent = pagina.name
+
+        td1.append(a)
+
+        // Columna del usuario
+        const td2 = document.createElement('td')
+        td2.textContent = pagina.user
+
+        // Columna de fecha de creacion
+        const td3 = document.createElement('td')
+        td3.textContent = new Date(pagina.createdAt).toLocaleDateString()
+
+        // Columna botones
+        const td4 = document.createElement('td')
+
+        const botonVer = document.createElement('button')
+        botonVer.className = 'btn-show-password'
+        botonVer.textContent = 'Ver'
+
+        const botonEliminar = document.createElement('button')
+        botonEliminar.className = 'btn-delete-site'
+        botonEliminar.textContent = 'Eliminar'
+
+        td4.append(botonVer, botonEliminar)
+
+        tr.append(td1, td2, td3, td4)
+
+        return tr
+    })
+
+    tablaPaginas.replaceChildren(...filas)
+}
+
+async function cargarPaginas(categoriaId) {
+    const respuesta = await fetch(`http://localhost:3000/categories/${categoriaId}`)
+    const categoria = await respuesta.json()
+
+    pintarSites(categoria.sites)
+}

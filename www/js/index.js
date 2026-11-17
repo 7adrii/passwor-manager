@@ -159,9 +159,24 @@ function pintarSites(paginas) {
     tablaPaginas.replaceChildren(...filas)
 }
 
+// Cargar las los datos dentro de las categorias
 async function cargarPaginas(categoriaId) {
     const respuesta = await fetch(`http://localhost:3000/categories/${categoriaId}`)
     const categoria = await respuesta.json()
 
     pintarSites(categoria.sites)
 }
+
+// Hacer que funcione el boton de Ver
+tablaPaginas.addEventListener('click', async (e) => {
+    const tr = e.target.closest('tr')
+
+    if(e.target.classList.contains('btn-show-password')) {
+        if(e.target.textContent === 'Ver') {
+            e.target.textContent = tr.dataset.password
+        } else {
+            e.target.textContent = 'Ver'
+        }
+        return
+    }
+})

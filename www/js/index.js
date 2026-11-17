@@ -197,3 +197,13 @@ tablaPaginas.addEventListener('click', async (e) => {
 
     await cargarPaginas(categoriaSeleccionadaId)
 })
+
+// Boton de añadir nueva pagina
+const botonAñadirSite = document.querySelector('#btn-add-site')
+
+botonAñadirSite.addEventListener('click', () => {
+    if(!categoriaSeleccionadaId) {
+        return
+    }
+    window.location.href = `form.html?categoryId=${categoriaSeleccionadaId}`
+})

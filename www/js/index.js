@@ -71,3 +71,19 @@ formularioCategoria.addEventListener('submit', async (e) => {
     dialogoCategoria.close()
     await cargarCategorias()
 })
+
+// Hacer funcionar el boton de borrar.
+listaCategorias.addEventListener('click', async (e) => {
+
+    if(!e.target.classList.contains('btn-delete-category')) {
+        return
+    }
+
+    const id = e.target.closest('li').dataset.id
+
+    await fetch(`http://localhost:3000/categories/${id}`, {
+        method: 'DELETE',
+    })
+
+    await cargarCategorias()
+})

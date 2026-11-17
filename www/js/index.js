@@ -168,7 +168,7 @@ async function cargarPaginas(categoriaId) {
 }
 
 // Hacer que funcione el boton de Ver
-tablaPaginas.addEventListener('click', async (e) => {
+tablaPaginas.addEventListener('click', (e) => {
     const tr = e.target.closest('tr')
 
     if(e.target.classList.contains('btn-show-password')) {
@@ -179,4 +179,21 @@ tablaPaginas.addEventListener('click', async (e) => {
         }
         return
     }
+})
+
+// Hacer que funcione el boton de Eliminar
+tablaPaginas.addEventListener('click', async (e) => {
+
+    if(!e.target.classList.contains('btn-delete-site')) {
+        return
+    }
+
+    const tr = e.target.closest('tr')
+    const siteId = tr.dataset.id
+    
+    await fetch(`http://localhost:3000/sites/${siteId}` , {
+        method: 'DELETE'
+    })
+
+    await cargarPaginas(categoriaSeleccionadaId)
 })

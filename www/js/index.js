@@ -13,7 +13,7 @@ function pintarCategorias(categorias) {
         const botonBorrar = document.createElement('button')
         botonBorrar.type = "button"
         botonBorrar.className = "btn-delete-category"
-        botonBorrar.textContent = 'Eliminar'
+        botonBorrar.textContent = 'Delete'
 
         li.append(span, botonBorrar)
 
@@ -105,7 +105,7 @@ function pintarSites(paginas) {
         const td = document.createElement('td')
 
         td.colSpan = 4
-        td.textContent = 'No hay paginas en esta categoria'
+        td.textContent = 'There are no sites in this category'
 
         tr.append(td)
         
@@ -143,11 +143,11 @@ function pintarSites(paginas) {
 
         const botonVer = document.createElement('button')
         botonVer.className = 'btn-show-password'
-        botonVer.textContent = 'Ver'
+        botonVer.textContent = 'See'
 
         const botonEliminar = document.createElement('button')
         botonEliminar.className = 'btn-delete-site'
-        botonEliminar.textContent = 'Eliminar'
+        botonEliminar.textContent = 'Delete'
 
         td4.append(botonVer, botonEliminar)
 
@@ -172,10 +172,10 @@ tablaPaginas.addEventListener('click', (e) => {
     const tr = e.target.closest('tr')
 
     if(e.target.classList.contains('btn-show-password')) {
-        if(e.target.textContent === 'Ver') {
+        if(e.target.textContent === 'See') {
             e.target.textContent = tr.dataset.password
         } else {
-            e.target.textContent = 'Ver'
+            e.target.textContent = 'See'
         }
         return
     }

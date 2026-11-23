@@ -76,6 +76,9 @@ formularioCategoria.addEventListener('submit', async (e) => {
 listaCategorias.addEventListener('click', async (e) => {
 
     if(e.target.tagName === 'SPAN') {
+        document.querySelector('.active')?.classList.remove('active')
+        e.target.closest('li').classList.add('active')
+
         categoriaSeleccionadaId = e.target.closest('li').dataset.id
         await cargarPaginas(categoriaSeleccionadaId)
         return
@@ -92,6 +95,7 @@ listaCategorias.addEventListener('click', async (e) => {
     })
 
     await cargarCategorias()
+    window.location.reload()
 })
 
 // Cargar y dar las paginas

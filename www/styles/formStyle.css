@@ -56,3 +56,18 @@ button {
     background-color: #3f3f46;
     color: #ffffff;
 }
+
+.password-box {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.3rem;
+}
+
+.password-box input {
+    margin-top: 0;
+}
+
+#btn-generate {
+    margin-right: 0;
+}

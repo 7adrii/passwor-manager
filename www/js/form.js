@@ -30,3 +30,19 @@ formulario.addEventListener('submit', async (e) => {
 
     window.location.href = 'index.html'
 })
+
+const botonGenerar = document.querySelector('#btn-generate')
+const inputPassword = document.querySelector('#site-password')
+
+botonGenerar.addEventListener('click', () => {
+    const letras = 'abcdefghijklmnñopqrstuvwxyzABCDEFGHIJKLMNÑOPQRSTUVWXYZ123456789@#$%&'
+    let password = ''
+
+    for(let i = 0; i < 8; i++) {
+        const random = Math.floor(Math.random() * letras.length)
+        password += letras[random]
+    }
+
+    inputPassword.value = password
+    inputPassword.type = 'text'
+})

@@ -71,3 +71,7 @@ button {
 #btn-generate {
     margin-right: 0;
 }
+
+.error {
+    border: 2px solid #ef4444;
+}

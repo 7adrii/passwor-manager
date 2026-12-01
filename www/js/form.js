@@ -15,12 +15,18 @@ botonCancelar.addEventListener('click', () => {
 })
 
 const formulario = document.querySelector('#form-site')
+
 formulario.addEventListener('submit', async (e) => {
     e.preventDefault()
+
     const name = document.querySelector('#site-name').value.trim()
     const url = document.querySelector('#site-url').value.trim()
     const user = document.querySelector('#site-user').value.trim()
     const password = document.querySelector('#site-password').value.trim()
+
+    if(name.length < 3 || user.length < 3 || password.length < 8) {
+        return
+    }
 
     await fetch(`http://localhost:3000/categories/${categoria}`, {
         method: 'POST',
@@ -46,3 +52,22 @@ botonGenerar.addEventListener('click', () => {
     inputPassword.value = password
     inputPassword.type = 'text'
 })
+
+const inputNombre = document.querySelector('#site-name')
+const inputUser = document.querySelector('#site-user')
+const inputUrl = document.querySelector('#site-url')
+
+function validarLongitud(input, minimo) {
+    input.addEventListener('blur', () => {
+        if(input.value.trim().length < minimo) {
+            input.classList.add('error')
+        } else {
+            input.classList.remove('error')
+        }
+    })
+}
+
+validarLongitud(inputNombre, 3)
+validarLongitud(inputUser, 3)
+validarLongitud(inputUrl, 5)
+validarLongitud(inputPassword, 8)

@@ -1,9 +1,9 @@
+const api = new ApiService()
 const url = new URLSearchParams(window.location.search)
 const categoria = url.get('categoryId')
 
 async function ponerTitulo() {
-    const res = await fetch(`http://localhost:3000/categories/${categoria}`)
-    const datos = await res.json()
+    const datos = await api.getCategoryById(categoria)
     document.querySelector('#title').textContent = `New Site - ${datos.name}`
 }
 
@@ -24,15 +24,11 @@ formulario.addEventListener('submit', async (e) => {
     const user = document.querySelector('#site-user').value.trim()
     const password = document.querySelector('#site-password').value.trim()
 
-    if(name.length < 3 || user.length < 3 || password.length < 8) {
+    if(name.length < 3 || user.length < 3 || url.length < 5 || password.length < 8) {
         return
     }
 
-    await fetch(`http://localhost:3000/categories/${categoria}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, url, user, password })
-    })
+    await api.createSite(categoria, { name, url, user, password })
 
     window.location.href = 'index.html'
 })

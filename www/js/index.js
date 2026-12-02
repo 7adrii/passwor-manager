@@ -1,3 +1,4 @@
+const api = new ApiService()
 const listaCategorias = document.querySelector('#categories-list')
 
 // Crear las categorias
@@ -25,8 +26,7 @@ function pintarCategorias(categorias) {
 
 // Mostrar las categorias
 async function cargarCategorias() {
-    const respuesta = await fetch('http://localhost:3000/categories')
-    const categorias = await respuesta.json()
+    const categorias = await api.getCategories()
 
     pintarCategorias(categorias)
 }
@@ -61,13 +61,7 @@ formularioCategoria.addEventListener('submit', async (e) => {
         return
     }
 
-    await fetch('http://localhost:3000/categories', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        }, 
-        body: JSON.stringify({name: nuevaCategoria})
-    })
+    await api.createCategory(nuevaCategoria)
 
     formularioCategoria.reset()
     dialogoCategoria.close()
@@ -92,9 +86,7 @@ listaCategorias.addEventListener('click', async (e) => {
 
     const id = e.target.closest('li').dataset.id
 
-    await fetch(`http://localhost:3000/categories/${id}`, {
-        method: 'DELETE',
-    })
+    await api.deleteCategory(id)
 
     await cargarCategorias()
     window.location.reload()
@@ -167,9 +159,7 @@ function pintarSites(paginas) {
 
 // Cargar las los datos dentro de las categorias
 async function cargarPaginas(categoriaId) {
-    const respuesta = await fetch(`http://localhost:3000/categories/${categoriaId}`)
-    const categoria = await respuesta.json()
-
+    const categoria = await api.getCategoryById(categoriaId)
     pintarSites(categoria.sites)
 }
 
@@ -197,9 +187,7 @@ tablaPaginas.addEventListener('click', async (e) => {
     const tr = e.target.closest('tr')
     const siteId = tr.dataset.id
     
-    await fetch(`http://localhost:3000/sites/${siteId}` , {
-        method: 'DELETE'
-    })
+    await api.deleteSite(siteId)
 
     await cargarPaginas(categoriaSeleccionadaId)
 })

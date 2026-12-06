@@ -47,6 +47,7 @@ botonAñadirCategoria.addEventListener('click', () => {
 // Que se cierre el pop up del modal cuando le das a cancelar
 botonCancelarCategoria.addEventListener('click', () => {
     formularioCategoria.reset()
+    inputCategoria.classList.remove('error')
     dialogoCategoria.close()
 })
 
@@ -55,8 +56,9 @@ formularioCategoria.addEventListener('submit', async (e) => {
     e.preventDefault()
 
     const nuevaCategoria = document.querySelector('#category-name').value.trim()
-    if(nuevaCategoria === '') {
-        return null
+
+    if(nuevaCategoria.length < 3) {
+        return
     }
 
     await fetch('http://localhost:3000/categories', {
@@ -210,4 +212,14 @@ botonAñadirSite.addEventListener('click', () => {
         return
     }
     window.location.href = `form.html?categoryId=${categoriaSeleccionadaId}`
+})
+
+const inputCategoria = document.querySelector('#category-name')
+
+inputCategoria.addEventListener('blur', () => {
+    if(inputCategoria.value.trim().length < 3) {
+        inputCategoria.classList.add('error')
+    } else {
+        inputCategoria.classList.remove('error')
+    }
 })

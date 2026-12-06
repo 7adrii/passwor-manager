@@ -195,6 +195,7 @@ tablaPaginas.addEventListener('click', async (e) => {
 // Boton de añadir nueva pagina
 const botonAñadirSite = document.querySelector('#btn-add-site')
 
+// Si hay categoria seleccionada, va al form con el ID
 botonAñadirSite.addEventListener('click', () => {
     if(!categoriaSeleccionadaId) {
         return
@@ -204,6 +205,7 @@ botonAñadirSite.addEventListener('click', () => {
 
 const inputCategoria = document.querySelector('#category-name')
 
+// Validacion blur, lo marca con .error en rojo.
 inputCategoria.addEventListener('blur', () => {
     if(inputCategoria.value.trim().length < 3) {
         inputCategoria.classList.add('error')

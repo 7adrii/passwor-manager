@@ -1,7 +1,9 @@
 const api = new ApiService()
+// Lee el ID del index 
 const url = new URLSearchParams(window.location.search)
 const categoria = url.get('categoryId')
 
+// Pone el nombre de la categoria en el titulo
 async function ponerTitulo() {
     const datos = await api.getCategoryById(categoria)
     document.querySelector('#title').textContent = `New Site - ${datos.name}`
@@ -9,6 +11,7 @@ async function ponerTitulo() {
 
 ponerTitulo()
 
+// Boton para cancelar y volver al index sin guardar 
 const botonCancelar = document.querySelector('#btn-cancel')
 botonCancelar.addEventListener('click', () => {
     window.location.href = 'index.html'
@@ -16,6 +19,7 @@ botonCancelar.addEventListener('click', () => {
 
 const formulario = document.querySelector('#form-site')
 
+// Comprueba la largura, crea el site si esta bien y vuelve al index
 formulario.addEventListener('submit', async (e) => {
     e.preventDefault()
 
@@ -36,6 +40,7 @@ formulario.addEventListener('submit', async (e) => {
 const botonGenerar = document.querySelector('#btn-generate')
 const inputPassword = document.querySelector('#site-password')
 
+// Contraseña aleatoria
 botonGenerar.addEventListener('click', () => {
     const letras = 'abcdefghijklmnñopqrstuvwxyzABCDEFGHIJKLMNÑOPQRSTUVWXYZ123456789@#$%&'
     let password = ''
@@ -53,6 +58,7 @@ const inputNombre = document.querySelector('#site-name')
 const inputUser = document.querySelector('#site-user')
 const inputUrl = document.querySelector('#site-url')
 
+// Funcion del blur 
 function validarLongitud(input, minimo) {
     input.addEventListener('blur', () => {
         if(input.value.trim().length < minimo) {
@@ -63,6 +69,7 @@ function validarLongitud(input, minimo) {
     })
 }
 
+// Lo que necesita cada uno para que vaya.
 validarLongitud(inputNombre, 3)
 validarLongitud(inputUser, 3)
 validarLongitud(inputUrl, 5)

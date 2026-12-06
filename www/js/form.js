@@ -1,9 +1,13 @@
 const url = new URLSearchParams(window.location.search)
 const categoria = url.get('categoryId')
 
-if(!categoria) {
-    window.location.href = 'index.html'
+async function ponerTitulo() {
+    const res = await fetch(`http://localhost:3000/categories/${categoria}`)
+    const datos = await res.json()
+    document.querySelector('#title').textContent = `New Site - ${datos.name}`
 }
+
+ponerTitulo()
 
 const botonCancelar = document.querySelector('#btn-cancel')
 botonCancelar.addEventListener('click', () => {
@@ -25,4 +29,20 @@ formulario.addEventListener('submit', async (e) => {
     })
 
     window.location.href = 'index.html'
+})
+
+const botonGenerar = document.querySelector('#btn-generate')
+const inputPassword = document.querySelector('#site-password')
+
+botonGenerar.addEventListener('click', () => {
+    const letras = 'abcdefghijklmnñopqrstuvwxyzABCDEFGHIJKLMNÑOPQRSTUVWXYZ123456789@#$%&'
+    let password = ''
+
+    for(let i = 0; i < 8; i++) {
+        const random = Math.floor(Math.random() * letras.length)
+        password += letras[random]
+    }
+
+    inputPassword.value = password
+    inputPassword.type = 'text'
 })

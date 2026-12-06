@@ -9,7 +9,7 @@
 </head>
 <body>
     
-    <h1>New Site</h1>
+    <h1 id = "title">New Site</h1>
 
     <form id = "form-site">
         <div>
@@ -26,10 +26,13 @@
             <label for="site-user">User:</label>
             <input type = "text" id = "site-user" name = "user" required>
         </div>
-        
+
         <div>
             <label for="site-password">Password:</label>
-            <input type = "password" id = "site-password" name = "password" required>
+            <div class = "password-box">
+                <input type = "password" id = "site-password" name = "password" required>
+                <button type = "button" id = "btn-generate">Generate</button>
+            </div>
         </div>
         
 

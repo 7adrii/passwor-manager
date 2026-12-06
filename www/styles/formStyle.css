@@ -1,0 +1,77 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #121212;
+    color: #f3f4f6;
+    max-width: 450px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h1 {
+    color: #facc15;
+    border-bottom: 2px solid #facc15;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+form {
+    background-color: #1e1e1e;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #2e2e2e;
+}
+
+form div {
+    margin-bottom: 1rem;
+}
+
+input {
+    background-color: #121212;
+    color: #ffffff;
+    border: 1px solid #3f3f46;
+    padding: 0.5rem;
+    border-radius: 6px;
+    width: 100%;
+    margin-top: 0.3rem;
+}
+
+button {
+    background-color: #facc15;
+    color: #121212;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 0.4rem;
+}
+
+#btn-cancel {
+    background-color: #3f3f46;
+    color: #ffffff;
+}
+
+.password-box {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.3rem;
+}
+
+.password-box input {
+    margin-top: 0;
+}
+
+#btn-generate {
+    margin-right: 0;
+}
+
+.error {
+    border: 2px solid #ef4444;
+}
